@@ -9,16 +9,21 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.speech.tts.TextToSpeech
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import android.widget.TimePicker
 
 class MainActivity : Activity() {
+    private var tts: TextToSpeech? = null
+
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         setContentView(R.layout.activity_main)
         val tp = findViewById<TimePicker>(R.id.tp)
         val st = findViewById<TextView>(R.id.status)
+        val vs = findViewById<TextView>(R.id.voiceStatus)
         val p = getSharedPreferences("alarm", MODE_PRIVATE)
         tp.setIs24HourView(true)
         tp.hour = p.getInt("h", 6)
@@ -44,7 +49,39 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.test).setOnClickListener {
             startActivity(Intent(this, WakeActivity::class.java).putExtra("test", true))
         }
+        findViewById<Button>(R.id.voice).setOnClickListener {
+            vs.text = "Đang kiểm tra giọng đọc..."
+            tts?.shutdown()
+            VoiceHelper.create(this) { t, ok ->
+                tts = t
+                if (ok) {
+                    vs.text = "Giọng tiếng Việt: sẵn sàng"
+                    val q = Quotes.random()
+                    t.speak("Dậy đi. ${q.text}. ${q.who}", TextToSpeech.QUEUE_FLUSH, null, "t")
+                } else {
+                    vs.text = "Máy chưa có giọng đọc tiếng Việt. Bấm nút bên dưới để cài."
+                }
+            }
+        }
+        findViewById<Button>(R.id.voiceSettings).setOnClickListener {
+            try { startActivity(Intent("com.android.settings.TTS_SETTINGS")) }
+            catch (_: Exception) { startActivity(Intent(Settings.ACTION_SETTINGS)) }
+        }
         refresh()
+
+        // Các phần tử trượt vào lần lượt
+        val root = findViewById<ViewGroup>(R.id.root)
+        for (i in 0 until root.childCount) {
+            val v = root.getChildAt(i)
+            v.alpha = 0f
+            v.translationY = 60f
+            v.animate().alpha(1f).translationY(0f).setStartDelay(70L * i).setDuration(450).start()
+        }
+    }
+
+    override fun onDestroy() {
+        tts?.shutdown()
+        super.onDestroy()
     }
 
     private fun checkPerms() {
