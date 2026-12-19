@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Dậy Đi" android:textSize="36sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Sáng nào cổ nhân cũng đến tận nơi mắng bạn dậy"
+        android:layout_marginBottom="16dp" />
+
+    <TimePicker android:id="@+id/tp" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:timePickerMode="spinner" />
+
+    <Button android:id="@+id/save" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Lưu và bật báo thức" />
+    <Button android:id="@+id/off" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Tắt báo thức" />
+    <Button android:id="@+id/test" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Thử bị mắng ngay" />
+
+    <TextView android:id="@+id/status" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+</LinearLayout>
